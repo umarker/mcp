@@ -1,5 +1,7 @@
 # uMarker MCP server
 
+[![umarker/mcp MCP server](https://glama.ai/mcp/servers/umarker/mcp/badges/score.svg)](https://glama.ai/mcp/servers/umarker/mcp)
+
 An [MCP](https://modelcontextprotocol.io) server for [uMarker](https://umarker.com), the visual feedback
 and bug reporting tool. It lets an AI coding agent (Claude Code, Cursor, or any MCP client) list the bug
 reports in a uMarker project and read one as a **safe summary**, and, only if you switch it on, move a
