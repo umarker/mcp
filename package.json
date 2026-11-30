@@ -1,0 +1,43 @@
+{
+  "name": "@umarker/mcp",
+  "version": "0.1.1",
+  "description": "MCP server for uMarker: lets an AI coding agent read bug reports as a safe summary, and optionally update their status or comment.",
+  "mcpName": "io.github.umarker/mcp",
+  "type": "module",
+  "bin": {
+    "umarker-mcp": "umarker-mcp.mjs"
+  },
+  "files": [
+    "umarker-mcp.mjs",
+    "server.json"
+  ],
+  "scripts": {
+    "test": "node test/mcp.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "umarker",
+    "bug-reports",
+    "visual-feedback",
+    "claude-code",
+    "cursor"
+  ],
+  "homepage": "https://docs.umarker.com/en/integrations/mcp-server/",
+  "bugs": {
+    "email": "support@umarker.com"
+  },
+  "license": "MIT",
+  "author": "uMarker (https://umarker.com)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umarker/mcp.git"
+  }
+}

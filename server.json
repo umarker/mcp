@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.umarker/mcp",
+  "title": "uMarker",
+  "description": "Read uMarker bug reports as a safe summary; optionally update status or add a comment.",
+  "websiteUrl": "https://docs.umarker.com/en/integrations/mcp-server/",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@umarker/mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UMARKER_URL",
+          "description": "Base URL of the uMarker API, not the dashboard. The server appends /api/v1 itself. Must be https (plain http is accepted for localhost only).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": false,
+          "default": "https://api.umarker.com"
+        },
+        {
+          "name": "UMARKER_API_KEY",
+          "description": "A uMarker API key (um_live_…) from Dashboard → API Keys. Sent as a Bearer token on every request.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "UMARKER_MCP_ALLOW_WRITES",
+          "description": "Set to 1 to register the write tools update_report_status and add_comment. Unset: the server is read-only.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false,
+          "choices": [
+            "1"
+          ]
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/umarker/mcp",
+    "source": "github"
+  }
+}
