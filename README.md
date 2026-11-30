@@ -1,10 +1,5 @@
 # uMarker MCP server
 
-<!--
-  STATUS (2026-11-30): published on npm as @umarker/mcp (0.1.0 first). Install with `npx -y @umarker/mcp`.
-  Not yet in the MCP registry (see "Publishing", step 3).
--->
-
 An [MCP](https://modelcontextprotocol.io) server for [uMarker](https://umarker.com), the visual feedback
 and bug reporting tool. It lets an AI coding agent (Claude Code, Cursor, or any MCP client) list the bug
 reports in a uMarker project and read one as a **safe summary**, and, only if you switch it on, move a
