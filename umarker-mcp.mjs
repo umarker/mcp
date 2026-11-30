@@ -34,7 +34,7 @@ const KEY = process.env.UMARKER_API_KEY || '';
 const ALLOW_WRITES = process.env.UMARKER_MCP_ALLOW_WRITES === '1' || process.argv.slice(2).includes('--allow-writes');
 // Reported to the client in `initialize`. Kept equal to package.json and server.json by test/mcp.test.cjs —
 // not read from package.json at runtime, because this file is also used on its own, without the package.
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 
 // The API key goes out on every request, so a typo'd `http://` would send it in cleartext (audit SC-13a).
 // Plain http is accepted only for a server on this machine.
@@ -88,11 +88,15 @@ function safeOnly(result) {
 const READ_TOOLS = [
   {
     name: 'list_projects',
-    description: 'List the uMarker projects this API key can see (use to find project ids).',
+    title: 'List projects',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 'List the uMarker projects you can see (use to find project ids).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
     name: 'list_reports',
+    title: 'List reports',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'List bug reports / feedback for a project, newest first. Returns id, status, priority'
       + '. ' + SAFE_NOTE + UNTRUSTED_NOTE,
     inputSchema: {
@@ -108,6 +112,8 @@ const READ_TOOLS = [
   },
   {
     name: 'get_report',
+    title: 'Get report',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     // ⚠️ This description is what the AGENT reads to decide what it has. It promised "the exact DOM element,
     // reproduction breadcrumbs": both are gated off by per-project flags with no switch in the product, so
     // the fields arrive null and an agent told to expect them reasons from an absence. The pins the
@@ -127,6 +133,8 @@ const READ_TOOLS = [
 const WRITE_TOOLS = [
   {
     name: 'update_report_status',
+    title: 'Update report status',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     description: 'Move a report to a new status. Use "resolved" after the fix ships — uMarker then offers the team close-the-loop options (changelog + reporter notification).',
     inputSchema: {
       type: 'object',
@@ -140,6 +148,8 @@ const WRITE_TOOLS = [
   },
   {
     name: 'add_comment',
+    title: 'Add comment',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     description: 'Add a comment to a report (e.g. a summary of the fix, a PR link, or a question for the triager).',
     inputSchema: {
       type: 'object',
