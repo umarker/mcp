@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.umarker/mcp",
   "title": "uMarker",
-  "description": "Read uMarker bug reports as a safe summary; optionally update status or add a comment.",
+  "description": "uMarker bug reports as safe summaries; hosted (uMarker sign-in) or local (API key).",
   "websiteUrl": "https://docs.umarker.com/en/integrations/mcp-server/",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "npm",
@@ -46,5 +46,11 @@
   "repository": {
     "url": "https://github.com/umarker/mcp",
     "source": "github"
-  }
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.umarker.com/mcp"
+    }
+  ]
 }
