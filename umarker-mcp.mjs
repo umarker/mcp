@@ -34,7 +34,7 @@ const KEY = process.env.UMARKER_API_KEY || '';
 const ALLOW_WRITES = process.env.UMARKER_MCP_ALLOW_WRITES === '1' || process.argv.slice(2).includes('--allow-writes');
 // Reported to the client in `initialize`. Kept equal to package.json and server.json by test/mcp.test.cjs —
 // not read from package.json at runtime, because this file is also used on its own, without the package.
-const VERSION = '0.1.2';
+const VERSION = '0.1.4';
 
 // The API key goes out on every request, so a typo'd `http://` would send it in cleartext (audit SC-13a).
 // Plain http is accepted only for a server on this machine.
