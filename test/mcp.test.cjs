@@ -163,7 +163,10 @@ mock.listen(0, async () => {
 
     // Every environment variable the registry entry and the README offer is one the code reads, and the
     // other way round — a documented setting that does nothing is worse than a missing one.
-    const read = [...new Set([...src.matchAll(/process\.env\.(UMARKER_[A-Z_]+)/g)].map((x) => x[1]))].sort();
+    // UMARKER_URL is the one exception: it defaults to the uMarker API and exists only for our own testing
+    // against a local API, so the listings and the README do not offer it to customers.
+    const INTERNAL = ['UMARKER_URL'];
+    const read = [...new Set([...src.matchAll(/process\.env\.(UMARKER_[A-Z_]+)/g)].map((x) => x[1]))].filter((v) => !INTERNAL.includes(v)).sort();
     assert.deepStrictEqual(p.environmentVariables.map((v) => v.name).sort(), read, 'server.json env vars are not the ones umarker-mcp.mjs reads'); n++;
     const key = p.environmentVariables.find((v) => v.name === 'UMARKER_API_KEY');
     assert.ok(key.isSecret && key.isRequired, 'the API key must be marked required and secret'); n++;

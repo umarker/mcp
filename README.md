@@ -19,28 +19,22 @@ Full documentation: <https://docs.umarker.com/en/integrations/mcp-server/> (Arab
 
 ## What you need
 
-- A uMarker account on a plan that includes API access (Professional and above), and an API key from
-  **Dashboard → API Keys**. A key is account-wide or scoped to one project; a project-scoped key is the
-  simplest way to let an agent see a single project.
-- Node.js 18 or newer.
+- A uMarker account on a plan that includes API access (Professional and above).
+- An API key from **Dashboard → API Keys**. A key is account-wide or scoped to one project; a
+  project-scoped key is the simplest way to let an agent see a single project.
 
-## Configuration
+## Connect
 
-| Variable | Required | Value |
-| --- | --- | --- |
-| `UMARKER_URL` | yes | The base URL of the uMarker **API**, e.g. `https://api.umarker.com`. Not the dashboard's address. The server appends `/api/v1` itself. Must be `https`; plain `http` is accepted for `localhost`, `127.0.0.1` and `[::1]` only. |
-| `UMARKER_API_KEY` | yes | An `um_live_…` API key. Sent as `Authorization: Bearer …` on every request. |
-| `UMARKER_MCP_ALLOW_WRITES` | no | `1` registers the write tools. Same as the `--allow-writes` flag. Unset: read-only. |
+### Claude or ChatGPT (no install)
 
-There are no other settings.
-
-## Install
+uMarker also runs this server for you at `https://mcp.umarker.com/mcp`. Add it as a connector in
+Claude or ChatGPT and sign in with your uMarker account; no key and no install. See
+[Connect Claude or ChatGPT](https://docs.umarker.com/en/integrations/ai-connectors/).
 
 ### Claude Code
 
 ```bash
 claude mcp add umarker \
-  -e UMARKER_URL=https://api.umarker.com \
   -e UMARKER_API_KEY=um_live_your_key_here \
   -- npx -y @umarker/mcp
 ```
@@ -50,7 +44,6 @@ one read-only:
 
 ```bash
 claude mcp add umarker-write \
-  -e UMARKER_URL=https://api.umarker.com \
   -e UMARKER_API_KEY=um_live_your_key_here \
   -- npx -y @umarker/mcp --allow-writes
 ```
@@ -66,7 +59,6 @@ claude mcp add umarker-write \
       "command": "npx",
       "args": ["-y", "@umarker/mcp"],
       "env": {
-        "UMARKER_URL": "https://api.umarker.com",
         "UMARKER_API_KEY": "um_live_your_key_here"
       }
     }
@@ -80,13 +72,14 @@ Configure a **stdio** server:
 
 - command: `npx`
 - arguments: `-y @umarker/mcp` (add `--allow-writes` for write mode)
-- environment: `UMARKER_URL`, `UMARKER_API_KEY`
+- environment: `UMARKER_API_KEY`
 
-### Running a local copy instead
+## Settings
 
-`npx -y @umarker/mcp` downloads the package on first use. To keep a pinned copy, `npm pack @umarker/mcp`
-gives you the tarball; the server is the single file `umarker-mcp.mjs` inside it, which runs as
-`node /path/to/umarker-mcp.mjs` with the same arguments and environment.
+| Variable | Required | Value |
+| --- | --- | --- |
+| `UMARKER_API_KEY` | yes | Your `um_live_…` API key. |
+| `UMARKER_MCP_ALLOW_WRITES` | no | `1` lets the agent update a report's status and comment on it. Same as the `--allow-writes` flag. Unset: read-only. |
 
 ## Tools
 
@@ -103,9 +96,7 @@ by name returns an "Unknown tool" error.
 
 ## Security
 
-- **The API key leaves your machine only towards `UMARKER_URL`.** The server refuses to make any
-  request if that URL is not `https` (except for a server on your own machine), because the key is sent
-  with every request.
+- **The API key goes only to the uMarker API, over `https`.**
 - **Safe summary only.** Most of a bug report is written by an anonymous visitor to a website, and an
   agent that reads it may be holding a shell and your repository. So the server only ever reads the
   API's safe summary, which leaves out every free-form field the visitor wrote: the description,
@@ -127,24 +118,12 @@ by name returns an "Unknown tool" error.
 
 ## Troubleshooting
 
-- **Every call comes back empty (`{}`)**: `UMARKER_URL` is probably pointing at the dashboard instead
-  of the API host.
-- **`Set UMARKER_URL and UMARKER_API_KEY in the MCP server environment.`**: one of the two is missing.
-- **`uMarker API 401: …`**: the key is missing, wrong or revoked.
-- **`uMarker API 403: …`**: the API refused the key for this request, for example because the account's
-  plan does not include API access or the project is outside the key's scope. The message after the
-  status code is the API's own and names the reason.
+- **`Set UMARKER_API_KEY in the MCP server environment.`**: the key is missing from the client config.
+- **`uMarker API 401: …`**: the key is wrong or has been revoked. Create a new one in **Dashboard → API Keys**.
+- **`uMarker API 403: …`**: the key cannot do this, for example because the account's plan does not
+  include API access or the project is outside the key's scope. The message names the reason.
 - **`uMarker API 404: …`**: there is no such report for this key (a project-scoped key cannot see
   reports in other projects).
-
-## Development
-
-```bash
-node test/mcp.test.cjs
-```
-
-The test starts the server against a mock API and drives it over stdio. Checked out inside the uMarker
-monorepo (as its `mcp/` submodule) it also holds the `status` enum to the API's; standalone that one check is skipped.
 
 ## License
 

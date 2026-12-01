@@ -18,37 +18,29 @@
       ]
     }
   ],
-  "description": "uMarker bug reports as safe summaries; hosted (uMarker sign-in) or local (API key).",
-  "websiteUrl": "https://docs.umarker.com/en/integrations/mcp-server/",
-  "version": "0.1.4",
+  "description": "Visual bug reports from your website, handed to your AI coding agent as a safe summary.",
+  "websiteUrl": "https://umarker.com/en/integrations/mcp/",
+  "version": "0.1.5",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@umarker/mcp",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "UMARKER_URL",
-          "description": "Base URL of the uMarker API, not the dashboard. The server appends /api/v1 itself. Must be https (plain http is accepted for localhost only).",
-          "format": "string",
-          "isRequired": true,
-          "isSecret": false,
-          "default": "https://api.umarker.com"
-        },
-        {
           "name": "UMARKER_API_KEY",
-          "description": "A uMarker API key (um_live_…) from Dashboard → API Keys. Sent as a Bearer token on every request.",
+          "description": "Your uMarker API key (um_live_…), from Dashboard → API Keys.",
           "format": "string",
           "isRequired": true,
           "isSecret": true
         },
         {
           "name": "UMARKER_MCP_ALLOW_WRITES",
-          "description": "Set to 1 to register the write tools update_report_status and add_comment. Unset: the server is read-only.",
+          "description": "Set to 1 to let the agent update a report's status and comment on it. Unset: read-only.",
           "format": "string",
           "isRequired": false,
           "isSecret": false,

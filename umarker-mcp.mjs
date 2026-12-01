@@ -5,8 +5,9 @@
  * wrapping uMarker's key-authenticated REST API.
  *
  * Config (env):
- *   UMARKER_URL      your uMarker API's base URL (e.g. https://api.umarker.com) — not the dashboard's
- *   UMARKER_API_KEY  an um_live_… API key (Dashboard → API Keys)
+ *   UMARKER_API_KEY  an um_live_… API key (Dashboard → API Keys). The only setting a customer needs.
+ *   UMARKER_URL      optional, defaults to https://api.umarker.com. Exists for our own testing against a
+ *                    local API; customers never set it, so the docs and listings do not offer it.
  *   UMARKER_MCP_ALLOW_WRITES=1  (or the --allow-writes flag) register the WRITE tools
  *                               update_report_status and add_comment. Off by default: read-only.
  *
@@ -17,8 +18,8 @@
  * the API key it holds cannot get it either. A person reads that text signed in to the uMarker dashboard
  * ("Copy report as text"). If a response ever claims to carry visitor text, it is refused, not passed on.
  *
- * Claude Code:  claude mcp add umarker -e UMARKER_URL=… -e UMARKER_API_KEY=… -- npx -y @umarker/mcp
- *   write mode: claude mcp add umarker-write -e UMARKER_URL=… -e UMARKER_API_KEY=… -- npx -y @umarker/mcp --allow-writes
+ * Claude Code:  claude mcp add umarker -e UMARKER_API_KEY=… -- npx -y @umarker/mcp
+ *   write mode: claude mcp add umarker-write -e UMARKER_API_KEY=… -- npx -y @umarker/mcp --allow-writes
  *
  * Published on npm as @umarker/mcp (package.json, bin `umarker-mcp`; server.json is the MCP registry entry).
  * The file also runs on its own: `node umarker-mcp.mjs` with the same arguments.
@@ -29,12 +30,12 @@
 
 import { randomBytes } from 'node:crypto';
 
-const BASE = (process.env.UMARKER_URL || '').replace(/\/+$/, '');
+const BASE = (process.env.UMARKER_URL || 'https://api.umarker.com').replace(/\/+$/, '');
 const KEY = process.env.UMARKER_API_KEY || '';
 const ALLOW_WRITES = process.env.UMARKER_MCP_ALLOW_WRITES === '1' || process.argv.slice(2).includes('--allow-writes');
 // Reported to the client in `initialize`. Kept equal to package.json and server.json by test/mcp.test.cjs —
 // not read from package.json at runtime, because this file is also used on its own, without the package.
-const VERSION = '0.1.4';
+const VERSION = '0.1.5';
 
 // The API key goes out on every request, so a typo'd `http://` would send it in cleartext (audit SC-13a).
 // Plain http is accepted only for a server on this machine.
@@ -240,8 +241,8 @@ async function handle(msg) {
   }
   if (method === 'tools/call') {
     try {
-      if (!BASE || !KEY) {
-        throw new Error('Set UMARKER_URL and UMARKER_API_KEY in the MCP server environment.');
+      if (!KEY) {
+        throw new Error('Set UMARKER_API_KEY in the MCP server environment (Dashboard → API Keys).');
       }
       const problem = baseProblem(BASE);
       if (problem) throw new Error(problem);
