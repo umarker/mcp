@@ -15,7 +15,9 @@ report to a new status or leave a comment on it.
 - **Never hands the agent visitor-written text.** See [Security](#security).
 
 Full documentation: <https://docs.umarker.com/en/integrations/mcp-server/> (Arabic:
-<https://docs.umarker.com/integrations/mcp-server/>).
+<https://docs.umarker.com/integrations/mcp-server/>). Product overview and plans:
+[umarker.com/en/integrations/mcp](https://umarker.com/en/integrations/mcp/) ·
+[pricing](https://umarker.com/en/pricing/) · [the guide to bug reports for AI coding agents](https://umarker.com/en/guides/bug-reports-for-ai-coding-agents-mcp/).
 
 ## What you need
 
